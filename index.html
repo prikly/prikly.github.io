@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhilasha Singh — Backend Systems & Full-Stack Engineer</title>
+  <meta name="description" content="Abhilasha Singh (prikly) — MCA Candidate building distributed systems, PostgreSQL developer tools, and full-stack software." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient studio lighting + tactile noise layer -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-mesh"></div>
+    <div class="noise-layer"></div>
+  </div>
+
+  <!-- Floating Glass Navigation Dock -->
+  <header class="nav-shell">
+    <nav class="glass-dock" aria-label="Primary navigation">
+      <a class="brand" href="#top">
+        <span class="brand-mark">AS</span>
+        <span class="brand-text">Abhilasha Singh</span>
+      </a>
+      <div class="nav-links">
+        <a href="#systems" class="nav-link active" data-section="systems">Systems</a>
+        <a href="#craft" class="nav-link" data-section="craft">Stack</a>
+        <a href="#background" class="nav-link" data-section="background">Education</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </div>
+      <a class="dock-cta" href="https://github.com/prikly" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top" class="page-wrap">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="status-pill glass-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>MCA CANDIDATE · OPEN TO ENGINEERING ROLES</span>
+        </div>
+
+        <h1 class="hero-title">
+          Engineering <span class="serif-accent">resilient</span><br />
+          backend systems &amp; sharp web tools.
+        </h1>
+
+        <p class="hero-subtitle">
+          I'm <strong>Abhilasha Singh</strong> — an MCA student (BCA, Lucknow University) focused on
+          distributed job processing, PostgreSQL internals, API security, and clean TypeScript/Python architecture.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#systems" class="btn-primary">
+            Explore Flagship Systems
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3.5V12.5M8 12.5L12 8.5M8 12.5L4 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <button type="button" class="btn-glass" id="copyEmailHero">
+            <span>abhilashawork22@gmail.com</span>
+            <span class="mono-tag">COPY</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Studio Glass Telemetry Specimen -->
+      <aside class="hero-specimen glass-card" data-spotlight aria-label="Engineering focus summary">
+        <div class="specimen-header">
+          <span class="mono-label">SYS // PROFILE_SPEC</span>
+          <span class="specimen-badge">2026</span>
+        </div>
+
+        <div class="specimen-metrics">
+          <div class="metric-row">
+            <span class="metric-k">Primary Languages</span>
+            <span class="metric-v">TypeScript · Python · Java</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-k">Data &amp; Queues</span>
+            <span class="metric-v">PostgreSQL · Redis</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-k">Core Focus</span>
+            <span class="metric-v">Concurrency · Query Plans · Auth</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-k">Handle</span>
+            <span class="metric-v mono-accent">@prikly</span>
+          </div>
+        </div>
+
+        <div class="specimen-footer">
+          <div class="mini-bars" aria-hidden="true">
+            <span style="height: 42%"></span>
+            <span style="height: 68%"></span>
+            <span style="height: 55%"></span>
+            <span style="height: 88%"></span>
+            <span style="height: 74%"></span>
+            <span style="height: 96%"></span>
+            <span style="height: 64%"></span>
+          </div>
+          <p class="specimen-note">End-to-end systems built with automated test suites, migrations, and CI pipelines.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Flagship Systems Bento Section -->
+    <section id="systems" class="section">
+      <div class="section-head">
+        <div>
+          <span class="mono-label">01 / SELECTED SYSTEMS</span>
+          <h2 class="section-title">Flagship Architecture</h2>
+        </div>
+        <p class="section-desc">
+          Three end-to-end infrastructure &amp; developer-tooling projects engineered for reliability, observability, and clean abstractions.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: PulseQueue -->
+        <article class="project-card project-featured glass-card" data-spotlight>
+          <div class="project-top">
+            <div class="project-index">01 · DISTRIBUTED QUEUE</div>
+            <div class="project-tags">
+              <span>TypeScript</span>
+              <span>Redis</span>
+              <span>PostgreSQL</span>
+              <span>Next.js</span>
+            </div>
+          </div>
+
+          <div class="project-body-split">
+            <div class="project-copy">
+              <h3>PulseQueue</h3>
+              <p>
+                Distributed background job queue &amp; workflow engine featuring priority lanes,
+                exponential-backoff retries with full jitter, Dead-Letter Queue (DLQ) promotion,
+                worker heartbeats, and real-time SSE observability.
+              </p>
+              <ul class="project-points">
+                <li>Idempotent job persistence backed by PostgreSQL audit state</li>
+                <li>Bounded full-jitter backoff math preventing thundering-herd retries</li>
+                <li>Graceful worker drain &amp; heartbeat liveness tracking</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn-glass btn-sm" data-open-modal="pulsequeue">
+                  Inspect Architecture
+                </button>
+                <a class="text-link" href="https://github.com/prikly/pulsequeue" target="_blank" rel="noopener noreferrer">
+                  Repository →
+                </a>
+              </div>
+            </div>
+
+            <!-- Custom Glass Schematic SVG -->
+            <div class="schematic-box" aria-hidden="true">
+              <svg viewBox="0 0 320 200" fill="none" class="schematic-svg">
+                <rect x="16" y="28" width="84" height="44" rx="10" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.45)"/>
+                <text x="58" y="54" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono" font-size="11">API / Cron</text>
+
+                <rect x="122" y="28" width="84" height="44" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)"/>
+                <text x="164" y="54" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono" font-size="11">Redis Stream</text>
+
+                <rect x="228" y="28" width="76" height="44" rx="10" fill="rgba(52,211,153,0.08)" stroke="rgba(52,211,153,0.4)"/>
+                <text x="266" y="54" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono" font-size="11">Workers</text>
+
+                <rect x="122" y="124" width="84" height="44" rx="10" fill="rgba(129,140,248,0.1)" stroke="rgba(129,140,248,0.45)"/>
+                <text x="164" y="150" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono" font-size="11">Postgres DLQ</text>
+
+                <path d="M100 50H122M206 50H228M266 72V146H206M164 72V124" stroke="rgba(255,255,255,0.32)" stroke-width="1.4" stroke-dasharray="3 3"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: QueryLens -->
+        <article class="project-card glass-card" data-spotlight>
+          <div class="project-top">
+            <div class="project-index">02 · DATABASE TOOLING</div>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>FastAPI</span>
+              <span>PostgreSQL</span>
+            </div>
+          </div>
+          <h3>QueryLens</h3>
+          <p>
+            PostgreSQL query plan analyzer &amp; SQL migration safety linter. Parses
+            <code>EXPLAIN (ANALYZE, FORMAT JSON)</code> execution trees to surface sequential scan
+            bottlenecks and catches unsafe table-locking DDL before migrations reach production.
+          </p>
+          <ul class="project-points">
+            <li>AST/regex SQL linter flagging lock-heavy <code>ALTER</code> &amp; non-concurrent indexes</li>
+            <li>Recursive plan-tree scorer highlighting filter discard ratios &amp; cost spikes</li>
+          </ul>
+          <div class="project-actions">
+            <button type="button" class="btn-glass btn-sm" data-open-modal="querylens">
+              Inspect Architecture
+            </button>
+            <a class="text-link" href="https://github.com/prikly/querylens" target="_blank" rel="noopener noreferrer">
+              Repository →
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3: VaultGate -->
+        <article class="project-card glass-card" data-spotlight>
+          <div class="project-top">
+            <div class="project-index">03 · API SECURITY</div>
+            <div class="project-tags">
+              <span>TypeScript</span>
+              <span>Redis</span>
+              <span>PostgreSQL</span>
+            </div>
+          </div>
+          <h3>VaultGate</h3>
+          <p>
+            Multi-tenant API gateway, rate limiter, and immutable audit service. Issues prefix-routed
+            RBAC API keys, enforces token-bucket / sliding-window quotas, verifies HMAC webhooks,
+            and records tamper-evident request trails.
+          </p>
+          <ul class="project-points">
+            <li>Constant-time SHA-256 key verification &amp; wildcard RBAC scope matching</li>
+            <li>Replay-protected HMAC-SHA256 webhook signature validator</li>
+          </ul>
+          <div class="project-actions">
+            <button type="button" class="btn-glass btn-sm" data-open-modal="vaultgate">
+              Inspect Architecture
+            </button>
+            <a class="text-link" href="https://github.com/prikly/vaultgate" target="_blank" rel="noopener noreferrer">
+              Repository →
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Engineering Stack Section -->
+    <section id="craft" class="section">
+      <div class="section-head">
+        <div>
+          <span class="mono-label">02 / CAPABILITIES</span>
+          <h2 class="section-title">Technical Craft</h2>
+        </div>
+        <p class="section-desc">
+          Focused on fundamentals that transfer across production stacks—data modeling, concurrency, and clean interfaces.
+        </p>
+      </div>
+
+      <div class="craft-grid">
+        <div class="craft-card glass-card" data-spotlight>
+          <span class="craft-tag">01 · BACKEND &amp; SYSTEMS</span>
+          <h3>Services &amp; Concurrency</h3>
+          <p>Designing fault-tolerant APIs, worker pools, backoff retry engines, and rate-limited gateways with strict type contracts.</p>
+          <div class="pill-wrap">
+            <span>TypeScript</span><span>Node.js</span><span>Python</span><span>FastAPI</span><span>Java</span><span>REST / SSE</span>
+          </div>
+        </div>
+
+        <div class="craft-card glass-card" data-spotlight>
+          <span class="craft-tag">02 · DATA &amp; INTERNALS</span>
+          <h3>Storage &amp; Query Tuning</h3>
+          <p>Schema normalization, partial/concurrent indexing, PostgreSQL execution plan analysis, and Redis sorted-set/stream data structures.</p>
+          <div class="pill-wrap">
+            <span>PostgreSQL</span><span>Redis</span><span>SQL Migrations</span><span>Query Plans</span><span>ACID</span>
+          </div>
+        </div>
+
+        <div class="craft-card glass-card" data-spotlight>
+          <span class="craft-tag">03 · UI &amp; QUALITY</span>
+          <h3>Frontend &amp; Verification</h3>
+          <p>Glassmorphic dashboards, responsive CSS architecture, automated unit/integration test suites, and GitHub Actions CI workflows.</p>
+          <div class="pill-wrap">
+            <span>Next.js</span><span>React</span><span>Vitest</span><span>Pytest</span><span>GitHub Actions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic & Engineering Background -->
+    <section id="background" class="section">
+      <div class="section-head">
+        <div>
+          <span class="mono-label">03 / BACKGROUND</span>
+          <h2 class="section-title">Education &amp; Trajectory</h2>
+        </div>
+      </div>
+
+      <div class="timeline-glass glass-card" data-spotlight>
+        <div class="timeline-item">
+          <div class="tl-meta">
+            <span class="mono-label">POSTGRADUATE · CURRENT</span>
+            <span class="tl-badge">MCA</span>
+          </div>
+          <div class="tl-body">
+            <h3>Master of Computer Applications (MCA)</h3>
+            <p>Focusing on operating systems, distributed computing, database management systems, and production software engineering.</p>
+          </div>
+        </div>
+
+        <div class="timeline-divider"></div>
+
+        <div class="timeline-item">
+          <div class="tl-meta">
+            <span class="mono-label">UNDERGRADUATE</span>
+            <span class="tl-badge">BCA</span>
+          </div>
+          <div class="tl-body">
+            <h3>Bachelor of Computer Applications — Lucknow University</h3>
+            <p>Built core foundations in C, Java, web technologies, data structures, and relational databases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+      <div class="contact-card glass-card" data-spotlight>
+        <span class="mono-label">04 / CONNECT</span>
+        <h2>Let's build reliable software together.</h2>
+        <p>
+          Open to software engineering internships, entry-level backend/full-stack roles, and technical collaborations.
+        </p>
+
+        <div class="contact-links">
+          <a class="btn-primary" href="mailto:abhilashawork22@gmail.com">
+            Email Me
+          </a>
+          <a class="btn-glass" href="https://www.linkedin.com/in/abhilasha-singh-40401524b/" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a class="btn-glass" href="https://github.com/prikly" target="_blank" rel="noopener noreferrer">
+            GitHub (@prikly)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Abhilasha Singh</span>
+    <span class="mono-label">CRAFTED IN OBSIDIAN GLASS · GITHUB PAGES</span>
+  </footer>
+
+  <!-- Architecture Inspector Modal -->
+  <div class="modal-backdrop" id="archModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel glass-card">
+      <div class="modal-head">
+        <div>
+          <span class="mono-label" id="modalEyebrow">SYSTEM ARCHITECTURE</span>
+          <h3 id="modalTitle">Project</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <a id="modalRepoLink" class="btn-primary" href="https://github.com/prikly" target="_blank" rel="noopener noreferrer">
+          Open on GitHub
+        </a>
+        <button type="button" class="btn-glass" id="modalCloseSecondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast glass-pill" id="toast" role="status" aria-live="polite" hidden>
+    Copied abhilashawork22@gmail.com to clipboard
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
