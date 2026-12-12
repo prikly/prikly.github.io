@@ -1,6 +1,6 @@
-# Abhilasha Singh — Studio Portfolio (`prikly.github.io`)
+# Abhilasha Singh — Portfolio & Pixel Arcade (`prikly.github.io`)
 
-Glassmorphic developer portfolio showcasing backend systems, PostgreSQL tooling, and full-stack engineering projects.
+Retro pixel-craft developer portfolio on graph paper (`#fdf6e3`) featuring draggable custom SVG pixel sprites, scroll-reactive project timeline (`PulseQueue`, `QueryLens`, `VaultGate`), filterable tech stack tiles, embedded PDF resume viewer, and a 4-game **Pixel Arcade** (`Bug Squasher`, `Pixel Snake`, `2048 Dev Merge`, and `Memory Match`).
 
 - **Live:** https://prikly.github.io
-- **Stack:** Semantic HTML5, Modern CSS (Glassmorphism, Grid, Specular Highlights), Vanilla ES Modules, GitHub Pages Actions
+- **Arcade:** https://prikly.github.io/game.html

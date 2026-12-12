@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Arcade | Abhilasha Singh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Space+Grotesk:wght@300;400;500&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .arcade-wrap {
+      padding-top: 48px;
+      padding-bottom: 90px;
+    }
+
+    .arcade-sub {
+      text-align: center;
+      font-family: "Space Mono", monospace;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    .cartridge-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 28px 0 24px;
+    }
+
+    .cart-btn {
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 1rem;
+      background: #fff;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
+    }
+
+    .cart-btn:hover {
+      background: #dff3fc;
+      transform: translate(1px, 1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .cart-btn.active {
+      background: var(--yellow);
+    }
+
+    .sfx-toggle {
+      background: #e3f5d8;
+    }
+
+    .sfx-toggle.muted {
+      background: #ffe3de;
+    }
+
+    /* Retro Window Console Frame */
+    .console-win {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border: 2px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .console-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--blue);
+      border-bottom: 2px solid var(--ink);
+      padding: 8px 14px;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 1rem;
+    }
+
+    .console-body {
+      background: var(--cream);
+      padding: 24px;
+    }
+
+    .game-panel[hidden] {
+      display: none;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      font-family: "Space Mono", monospace;
+      font-size: 0.9rem;
+    }
+
+    .hud-pill {
+      background: #fff;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      padding: 4px 12px;
+    }
+
+    /* ---- Game 1: Bug Squasher ---- */
+    .bug-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 390px;
+      margin: 0 auto;
+    }
+
+    .hole {
+      aspect-ratio: 1;
+      background: #fff;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 2.3rem;
+      user-select: none;
+      transition: transform 0.08s, background 0.08s;
+      position: relative;
+    }
+
+    .hole:active {
+      transform: translate(2px, 2px);
+    }
+
+    .hole.bug { background: #ffe3de; }
+    .hole.leak { background: #fff7cf; }
+    .hole.star { background: #e3f5d8; }
+    .hole.whacked { background: var(--green); }
+
+    .hole-tag {
+      position: absolute;
+      bottom: 5px;
+      font-family: "Space Mono", monospace;
+      font-size: 0.64rem;
+      color: var(--ink);
+    }
+
+    /* ---- Game 2: Pixel Snake ---- */
+    .snake-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    #snakeCanvas {
+      width: min(380px, 100%);
+      height: auto;
+      background: #fff;
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      image-rendering: pixelated;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 48px);
+      gap: 6px;
+    }
+
+    .dpad button {
+      height: 44px;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 1.2rem;
+      background: #fff;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .dpad button:active {
+      background: var(--yellow);
+      transform: translate(1px, 1px);
+    }
+
+    .dpad .empty { visibility: hidden; }
+
+    /* ---- Game 3: 2048 Stack Merge ---- */
+    .grid-2048 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 380px;
+      margin: 0 auto;
+      padding: 12px;
+      background: #fff;
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .cell-2048 {
+      aspect-ratio: 1;
+      border: 2px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Pixelify Sans", sans-serif;
+      background: #f4efe0;
+      user-select: none;
+    }
+
+    .cell-2048 strong {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .cell-2048 span {
+      font-family: "Space Mono", monospace;
+      font-size: 0.62rem;
+      margin-top: 3px;
+    }
+
+    .v2 { background: #fff7cf; }
+    .v4 { background: #dff3fc; }
+    .v8 { background: #e3f5d8; }
+    .v16 { background: #ffe3de; }
+    .v32 { background: var(--yellow); }
+    .v64 { background: var(--blue); }
+    .v128 { background: var(--green); }
+    .v256 { background: var(--coral); color: #fff; }
+    .v512 { background: #b39ddb; }
+    .v1024 { background: #ffb74d; }
+    .v2048 { background: var(--ink); color: var(--yellow); }
+
+    .controls-hint {
+      text-align: center;
+      margin-top: 14px;
+      font-family: "Space Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ---- Game 4: Memory Match ---- */
+    .board {
+      display: grid;
+      gap: 12px;
+      margin: 0 auto;
+      transition: max-width 0.2s;
+    }
+
+    .card {
+      aspect-ratio: 1;
+      background: none;
+      border: 0;
+      padding: 0;
+      perspective: 600px;
+      cursor: pointer;
+    }
+
+    .inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.3s steps(5);
+    }
+
+    .card.flipped .inner {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .back {
+      background: var(--blue);
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 2rem;
+    }
+
+    .card:hover .back {
+      background: var(--yellow);
+    }
+
+    .front {
+      background: #fff;
+      transform: rotateY(180deg);
+    }
+
+    .front img {
+      width: 52%;
+    }
+
+    .card.matched .front {
+      background: #e3f5d8;
+    }
+
+    .free {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 2.2rem;
+    }
+
+    .win {
+      display: none;
+      max-width: 460px;
+      margin: 24px auto 0;
+      text-align: center;
+      background: #fff;
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--green);
+      padding: 20px;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 1.35rem;
+    }
+
+    .win.show {
+      display: block;
+    }
+
+    .win .px-btn {
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="logo" href="index.html">AS</a>
+    <a class="nav-email" href="mailto:abhilashawork22@gmail.com">abhilashawork22@gmail.com</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#stack">Stack</a>
+    </nav>
+  </header>
+
+  <main class="section container arcade-wrap">
+    <h2 class="section-title">PIXEL <span>ARCADE</span></h2>
+    <p class="arcade-sub">4 retro mini-games built right inside the portfolio — high scores save automatically</p>
+
+    <div class="cartridge-bar" role="tablist" aria-label="Choose a game">
+      <button type="button" class="cart-btn active" data-game="bugs">1. Bug Squasher</button>
+      <button type="button" class="cart-btn" data-game="snake">2. Pixel Snake</button>
+      <button type="button" class="cart-btn" data-game="merge">3. 2048 Dev Merge</button>
+      <button type="button" class="cart-btn" data-game="memory">4. Memory Match</button>
+      <button type="button" class="cart-btn sfx-toggle" id="sfxToggle">🔊 SFX: ON</button>
+    </div>
+
+    <div class="console-win">
+      <div class="console-bar">
+        <span id="consoleTitle">cartridge_01 // bug_squasher.exe</span>
+        <a href="index.html" style="font-family:'Space Mono',monospace;font-size:0.8rem;background:#fff;border:2px solid #1a1a1a;padding:2px 8px;">← Back</a>
+      </div>
+
+      <div class="console-body">
+
+        <!-- GAME 1: BUG SQUASHER -->
+        <section class="game-panel" id="panel-bugs">
+          <div class="hud">
+            <span class="hud-pill">Score: <b id="bugScore">0</b></span>
+            <span class="hud-pill">Combo: <b id="bugCombo">x1</b></span>
+            <span class="hud-pill">Time: <b id="bugTime">30</b>s</span>
+            <span class="hud-pill">Best: <b id="bugBest">0</b></span>
+            <button type="button" class="px-btn" id="bugStart">Start Round</button>
+          </div>
+          <div class="bug-grid" id="bugGrid"></div>
+          <p class="controls-hint">Squash 🐛 (+10) &amp; 🔥 (+25) · Grab ⭐ (+50) · Avoid empty clicks!</p>
+        </section>
+
+        <!-- GAME 2: PIXEL SNAKE -->
+        <section class="game-panel" id="panel-snake" hidden>
+          <div class="hud">
+            <span class="hud-pill">Score: <b id="snakeScore">0</b></span>
+            <span class="hud-pill">Best: <b id="snakeBest">0</b></span>
+            <span class="hud-pill">Status: <b id="snakeStatus">READY</b></span>
+            <button type="button" class="px-btn" id="snakeStart">Start / Restart</button>
+          </div>
+          <div class="snake-stage">
+            <canvas id="snakeCanvas" width="380" height="380"></canvas>
+            <div class="dpad" aria-label="Snake directional pad">
+              <span class="empty"></span>
+              <button type="button" data-dir="up" aria-label="Up">▲</button>
+              <span class="empty"></span>
+              <button type="button" data-dir="left" aria-label="Left">◀</button>
+              <button type="button" data-dir="down" aria-label="Down">▼</button>
+              <button type="button" data-dir="right" aria-label="Right">▶</button>
+            </div>
+          </div>
+          <p class="controls-hint">Use Arrow Keys or WASD to steer · Space to pause</p>
+        </section>
+
+        <!-- GAME 3: 2048 STACK MERGE -->
+        <section class="game-panel" id="panel-merge" hidden>
+          <div class="hud">
+            <span class="hud-pill">Score: <b id="mScore">0</b></span>
+            <span class="hud-pill">Best: <b id="mBest">0</b></span>
+            <button type="button" class="px-btn" id="mUndo">↺ Undo</button>
+            <button type="button" class="px-btn" id="mRestart">New Board</button>
+          </div>
+          <div class="grid-2048" id="grid2048"></div>
+          <div class="dpad" style="margin:16px auto 0;" aria-label="2048 swipe pad">
+            <span class="empty"></span>
+            <button type="button" data-merge-dir="up" aria-label="Slide Up">▲</button>
+            <span class="empty"></span>
+            <button type="button" data-merge-dir="left" aria-label="Slide Left">◀</button>
+            <button type="button" data-merge-dir="down" aria-label="Slide Down">▼</button>
+            <button type="button" data-merge-dir="right" aria-label="Slide Right">▶</button>
+          </div>
+          <p class="controls-hint">Arrow Keys / WASD / Swipe to merge HTML → CSS → JS → TS → REACT → PY → 2048</p>
+        </section>
+
+        <!-- GAME 4: MEMORY MATCH -->
+        <section class="game-panel" id="panel-memory" hidden>
+          <div class="hud">
+            <span class="hud-pill">Level: <b id="lvl">1</b>/3</span>
+            <span class="hud-pill">Moves: <b id="moves">0</b></span>
+            <span class="hud-pill">Pairs: <b id="pairs">0</b>/<b id="total">0</b></span>
+            <span class="hud-pill">Time: <b id="memTime">0</b>s</span>
+            <button type="button" class="px-btn" id="restart">Restart</button>
+          </div>
+
+          <div class="board" id="board"></div>
+
+          <div class="win" id="win">
+            <span id="winTitle"></span><br>
+            <span id="winStars" style="color:#f5a623"></span><br>
+            <span style="font-size:0.95rem">Finished in <b id="finalMoves"></b> moves (<b id="finalTime"></b>s)</span><br>
+            <button type="button" class="px-btn" id="next"></button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="arcade.js"></script>
+</body>
+</html>

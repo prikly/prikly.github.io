@@ -1,146 +1,442 @@
-const ARCHITECTURE_SPECS = {
-  pulsequeue: {
-    eyebrow: "01 // DISTRIBUTED JOB QUEUE & WORKFLOW ENGINE",
-    title: "PulseQueue",
-    repo: "https://github.com/prikly/pulsequeue",
-    summary:
-      "Fault-tolerant background execution engine built to handle delayed jobs, retry policies, dead-letter recovery, and worker liveness.",
-    modules: [
-      "packages/core — Domain state machine, bounded exponential backoff with full jitter, and retry budget math",
-      "PostgreSQL Schema — Persistent job ledger, execution attempt history, and Dead-Letter Queue (DLQ) replay metadata",
-      "Redis Broker (M2) — Consumer groups via Redis Streams + ZSET delayed-job promotion",
-      "Control Plane & UI (M3–M4) — REST + SSE live job telemetry dashboard"
-    ],
-    decisions: [
-      "Full-jitter backoff prevents synchronized retry storms when a downstream dependency recovers.",
-      "Separate persistent PostgreSQL state from ephemeral Redis transport so failed payloads remain inspectable."
-    ]
-  },
-  querylens: {
-    eyebrow: "02 // POSTGRESQL PLAN ANALYZER & MIGRATION LINTER",
-    title: "QueryLens",
-    repo: "https://github.com/prikly/querylens",
-    summary:
-      "Developer safety tool for inspecting PostgreSQL query execution plans and catching lock-hazardous SQL migrations before deployment.",
-    modules: [
-      "linter.py — Static SQL analyzer detecting non-concurrent index creation, unsafe NOT NULL additions, and unbounded DELETE/UPDATE statements",
-      "plan_analyzer.py — Recursive EXPLAIN (ANALYZE, FORMAT JSON) node walker flagging sequential scans and high filter-discard ratios",
-      "FastAPI Service — Typed /api/v1/lint and /api/v1/analyze-plan endpoints with Pydantic schemas"
-    ],
-    decisions: [
-      "Classifies findings by severity (CRITICAL / WARN / INFO) so CI pipelines can block destructive DDL cleanly.",
-      "Walks nested PostgreSQL plan trees recursively rather than flattening, preserving parent-child cost attribution."
-    ]
-  },
-  vaultgate: {
-    eyebrow: "03 // MULTI-TENANT API GATEWAY & AUDIT SERVICE",
-    title: "VaultGate",
-    repo: "https://github.com/prikly/vaultgate",
-    summary:
-      "Multi-tenant security gateway providing scoped API keys, distributed rate limiting, webhook signature validation, and tamper-evident audit trails.",
-    modules: [
-      "api-keys.ts — Prefix-routed API key issuance (vg_live_<prefix>_<secret>) with constant-time SHA-256 verification",
-      "rbac.ts — Hierarchical wildcard scope evaluator (e.g. read:* matches read:invoices)",
-      "webhook.ts — HMAC-SHA256 signature verification with replay-window timestamp checks",
-      "rate-limiter.ts — Token-bucket quota engine backed by Redis Lua scripts (M2)"
-    ],
-    decisions: [
-      "Raw secrets are never persisted; only indexed key prefixes and SHA-256 digests live in PostgreSQL.",
-      "Constant-time buffer comparison (timingSafeEqual) eliminates signature/digest timing side channels."
-    ]
-  }
+/* =========================================================
+   1. PIXEL STICKERS
+   ========================================================= */
+const PALETTE = {
+    K: "#1a1a1a", // black outline
+    W: "#ffffff", // white
+    Y: "#ffd84d", // yellow
+    y: "#fff0a0", // light yellow
+    G: "#6cc24a", // green
+    B: "#4fb3e8", // blue
+    b: "#bfe8fa", // light blue
+    R: "#ff6b5b", // red
+    O: "#f5a623", // orange
+    S: "#c9ccd1"  // silver grey
 };
 
-// Cursor-reactive glass specular sheen
-document.querySelectorAll("[data-spotlight]").forEach((card) => {
-  card.addEventListener("pointermove", (e) => {
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-  });
+const SPRITES = {
+    heart: [
+        ".KKK.KKK.",
+        "KRRRKRRRK",
+        "KRWRRRRRK",
+        "KRRRRRRRK",
+        ".KRRRRRK.",
+        "..KRRRK..",
+        "...KRK...",
+        "....K...."
+    ],
+    sparkle: [
+        "....B....",
+        "....B....",
+        "...BBB...",
+        "BBBBbBBBB",
+        "...BBB...",
+        "....B....",
+        "....B...."
+    ],
+    cursor: [
+        "K..........",
+        "KK.........",
+        "KWK........",
+        "KWWK.......",
+        "KWWWK......",
+        "KWWWWK.....",
+        "KWWWWWK....",
+        "KWWWWWWK...",
+        "KWWWWWWWK..",
+        "KWWWWWKKKKK",
+        "KWWKWWK....",
+        "KWK.KWWK...",
+        "KK..KWWK...",
+        "K....KWWK..",
+        ".....KWWK..",
+        "......KK..."
+    ],
+    coin: [
+        "...KKKK...",
+        "..KYYYYK..",
+        ".KYyyYYYK.",
+        "KYyYYYYYYK",
+        "KYyYYYYYYK",
+        "KYYYYYYYOK",
+        "KYYYYYYYOK",
+        ".KYYYYOOK.",
+        "..KOOOOK..",
+        "...KKKK..."
+    ],
+    computer: [
+        ".KKKKKKKKKK.",
+        "KWWWWWWWWWWK",
+        "KWbbbbbbbbWK",
+        "KWbbKbbKbbWK",
+        "KWbbbbbbbbWK",
+        "KWbKbbbbKbWK",
+        "KWbbKKKKbbWK",
+        "KWWWWWWWWWWK",
+        "KSSSSSSSSSSK",
+        ".KKKKKKKKKK."
+    ],
+    folder: [
+        "." + "K".repeat(6) + ".".repeat(9),
+        "K" + "Y".repeat(6) + "K".repeat(8) + ".",
+        "K" + "Y".repeat(14) + "K",
+        "KY" + "y".repeat(12) + "YK",
+        "KY" + "y".repeat(12) + "YK",
+        "KY" + "y".repeat(12) + "YK",
+        "KY" + "y".repeat(12) + "YK",
+        "K" + "Y".repeat(14) + "K",
+        "." + "K".repeat(14) + "."
+    ],
+    floppy: [
+        "K".repeat(13),
+        "KBBK" + "S".repeat(5) + "KBBK",
+        "KBBK" + "S".repeat(5) + "KBBK",
+        "KBBK" + "S".repeat(5) + "KBBK",
+        "K" + "B".repeat(11) + "K",
+        "K" + "B".repeat(11) + "K",
+        "KB" + "W".repeat(9) + "BK",
+        "KBW" + "K".repeat(7) + "WBK",
+        "KB" + "W".repeat(9) + "BK",
+        "KBW" + "K".repeat(7) + "WBK",
+        "KB" + "W".repeat(9) + "BK",
+        "K" + "B".repeat(11) + "K",
+        "K".repeat(13)
+    ]
+};
+
+function drawSprite(rows, scale) {
+    let rects = "";
+    rows.forEach((row, y) => {
+        [...row].forEach((ch, x) => {
+            if (PALETTE[ch]) {
+                rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${PALETTE[ch]}"/>`;
+            }
+        });
+    });
+    const w = rows[0].length;
+    const h = rows.length;
+    return `<svg width="${w * scale}" height="${h * scale}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+}
+
+document.querySelectorAll("[data-sprite]").forEach(el => {
+    const rows = SPRITES[el.dataset.sprite];
+    el.innerHTML = drawSprite(rows, Number(el.dataset.scale) || 6);
 });
 
-// Active nav pill tracking on scroll
-const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-const sections = navLinks
-  .map((link) => document.getElementById(link.dataset.section))
-  .filter(Boolean);
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        navLinks.forEach((l) => l.classList.toggle("active", l.dataset.section === entry.target.id));
-      }
+/* =========================================================
+   2. DRAGGABLE STICKERS + RETRO WINDOW CONTROLS
+   ========================================================= */
+let topLayer = 10;
+const heroEl = document.querySelector(".hero");
+const resetStickersBtn = document.getElementById("resetStickers");
+const buildingWin = document.getElementById("buildingWin");
+const closeBuildingWin = document.getElementById("closeBuildingWin");
+
+function showPop(el, msg) {
+    if (!heroEl || !msg) return;
+    const pop = document.createElement("div");
+    pop.className = "sticker-pop";
+    pop.textContent = msg;
+    pop.style.left = (el.offsetLeft + el.offsetWidth / 2) + "px";
+    pop.style.top = Math.max(8, el.offsetTop - 16) + "px";
+    heroEl.appendChild(pop);
+    setTimeout(() => pop.remove(), 920);
+}
+
+document.querySelectorAll(".sticker").forEach(el => {
+    let offsetX = 0;
+    let offsetY = 0;
+    let startX = 0;
+    let startY = 0;
+    let dragging = false;
+
+    el.addEventListener("pointerdown", e => {
+        if (e.target.closest("button")) return;
+        const hero = el.parentElement.getBoundingClientRect();
+        const left = el.offsetLeft;
+        const top = el.offsetTop;
+
+        el.style.left = left + "px";
+        el.style.top = top + "px";
+        el.style.right = "auto";
+        el.style.bottom = "auto";
+
+        offsetX = e.clientX - hero.left - left;
+        offsetY = e.clientY - hero.top - top;
+        startX = e.clientX;
+        startY = e.clientY;
+
+        dragging = true;
+        el.setPointerCapture(e.pointerId);
+        el.style.zIndex = ++topLayer;
+        el.classList.add("dragging");
+    });
+
+    el.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        const hero = el.parentElement.getBoundingClientRect();
+        el.style.left = (e.clientX - hero.left - offsetX) + "px";
+        el.style.top = (e.clientY - hero.top - offsetY) + "px";
+        if (resetStickersBtn) resetStickersBtn.hidden = false;
+    });
+
+    const stopDrag = e => {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove("dragging");
+        if (Math.hypot(e.clientX - startX, e.clientY - startY) < 6 && el.dataset.toast) {
+            showPop(el, el.dataset.toast);
+        }
+    };
+    el.addEventListener("pointerup", stopDrag);
+    el.addEventListener("pointercancel", stopDrag);
+});
+
+if (closeBuildingWin && buildingWin) {
+    closeBuildingWin.addEventListener("click", () => {
+        buildingWin.style.display = "none";
+        if (resetStickersBtn) resetStickersBtn.hidden = false;
+    });
+}
+
+if (resetStickersBtn) {
+    resetStickersBtn.addEventListener("click", () => {
+        document.querySelectorAll(".sticker").forEach(el => {
+            el.style.left = "";
+            el.style.top = "";
+            el.style.right = "";
+            el.style.bottom = "";
+            el.style.zIndex = "";
+            el.style.display = "";
+        });
+        resetStickersBtn.hidden = true;
+    });
+}
+
+// Cycle active project in now_building.exe window
+const BUILDING_FEED = [
+    ["PulseQueue", "Redis Streams + TS"],
+    ["QueryLens", "Postgres + FastAPI"],
+    ["VaultGate", "Redis Lua + RBAC"]
+];
+let feedIdx = 0;
+const buildingTarget = document.getElementById("buildingTarget");
+const buildingSub = document.getElementById("buildingSub");
+if (buildingTarget && buildingSub) {
+    setInterval(() => {
+        feedIdx = (feedIdx + 1) % BUILDING_FEED.length;
+        buildingTarget.textContent = BUILDING_FEED[feedIdx][0];
+        buildingSub.textContent = BUILDING_FEED[feedIdx][1];
+    }, 4000);
+}
+
+
+/* =========================================================
+   3. TECH STACK TILES + CATEGORY FILTERS
+   ========================================================= */
+const STACK = [
+    ["TypeScript", "typescript/typescript-original", "backend"],
+    ["Python", "python/python-original", "backend"],
+    ["Java", "java/java-original", "backend"],
+    ["Node.js", "nodejs/nodejs-original", "backend"],
+    ["FastAPI", "fastapi/fastapi-original", "backend"],
+    ["PostgreSQL", "postgresql/postgresql-original", "backend"],
+    ["Redis", "redis/redis-original", "backend"],
+    ["JavaScript", "javascript/javascript-original", "frontend"],
+    ["React", "react/react-original", "frontend"],
+    ["Next.js", "nextjs/nextjs-original", "frontend"],
+    ["HTML", "html5/html5-original", "frontend"],
+    ["CSS", "css3/css3-original", "frontend"],
+    ["Git", "git/git-original", "tools"],
+    ["GitHub", "github/github-original", "tools"],
+    ["VS Code", "vscode/vscode-original", "tools"],
+    ["Figma", "figma/figma-original", "tools"]
+];
+
+const stackGrid = document.getElementById("stackGrid");
+function renderStack(filter = "all") {
+    if (!stackGrid) return;
+    stackGrid.innerHTML = "";
+    STACK.filter(([, , cat]) => filter === "all" || cat === filter).forEach(([name, path]) => {
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        tile.innerHTML =
+            `<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${path}.svg" alt="${name}">` +
+            `<span>${name}</span>`;
+        stackGrid.appendChild(tile);
+    });
+}
+renderStack("all");
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderStack(btn.dataset.filter);
+    });
+});
+
+
+/* =========================================================
+   4. TIMELINE: the green line grows as you scroll
+   ========================================================= */
+const timeline = document.querySelector(".timeline");
+const fill = document.querySelector(".timeline-fill");
+const items = document.querySelectorAll(".t-item");
+
+function updateTimeline() {
+    if (!timeline || !fill) return;
+    const rect = timeline.getBoundingClientRect();
+    const trigger = window.innerHeight * 0.55;
+
+    let progress = (trigger - rect.top) / rect.height;
+    progress = Math.min(Math.max(progress, 0), 1);
+    fill.style.height = progress * 100 + "%";
+
+    items.forEach(item => {
+        item.classList.toggle("active", item.getBoundingClientRect().top < trigger);
+    });
+}
+
+window.addEventListener("scroll", updateTimeline, { passive: true });
+window.addEventListener("resize", updateTimeline);
+updateTimeline();
+
+
+/* =========================================================
+   5. EMAIL COPY + FOOTER YEAR
+   ========================================================= */
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+const copyEmailBtn = document.getElementById("copyEmailBtn");
+const copyBadge = document.getElementById("copyBadge");
+if (copyEmailBtn && copyBadge) {
+    copyEmailBtn.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText("abhilashawork22@gmail.com");
+            copyBadge.textContent = "COPIED!";
+            setTimeout(() => { copyBadge.textContent = "COPY"; }, 1800);
+        } catch {
+            window.location.href = "mailto:abhilashawork22@gmail.com";
+        }
+    });
+}
+
+
+/* =========================================================
+   6. RESUME & PROJECT SPECS POP-UPS
+   ========================================================= */
+const resumeBtn = document.getElementById("resumeBtn");
+const resumeModal = document.getElementById("resumeModal");
+const resumeFrame = document.getElementById("resumeFrame");
+
+function openResume() {
+    if (!resumeFrame.getAttribute("src")) {
+        resumeFrame.setAttribute("src", "resume.pdf");
     }
-  },
-  { rootMargin: "-35% 0px -55% 0px" }
-);
+    resumeModal.classList.add("open");
+    resumeModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
+}
 
-sections.forEach((sec) => observer.observe(sec));
+function closeResume() {
+    resumeModal.classList.remove("open");
+    resumeModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("no-scroll");
+}
 
-// Email copy + toast
-const copyBtn = document.getElementById("copyEmailHero");
-const toast = document.getElementById("toast");
-let toastTimer;
+if (resumeBtn && resumeModal) {
+    resumeBtn.addEventListener("click", e => {
+        e.preventDefault();
+        openResume();
+    });
+    resumeModal.addEventListener("click", e => {
+        if (e.target === resumeModal || e.target.closest("[data-close]")) closeResume();
+    });
+}
 
-if (copyBtn && toast) {
-  copyBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText("abhilashawork22@gmail.com");
-      toast.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.hidden = true;
-      }, 2400);
-    } catch {
-      window.location.href = "mailto:abhilashawork22@gmail.com";
+const PROJECT_SPECS = {
+    pulsequeue: {
+        file: "pulsequeue_specs.txt",
+        title: "PulseQueue",
+        stack: "TypeScript · Redis Streams + ZSET · PostgreSQL · Node.js",
+        repo: "https://github.com/prikly/pulsequeue",
+        desc: "Distributed background job queue built for reliable execution, retry isolation, and dead-letter recovery.",
+        bullets: [
+            "RedisQueueBroker using Redis Streams consumer groups (XGROUP/XREADGROUP/XACK)",
+            "Atomic Lua script promoting due delayed/retry jobs from Redis Sorted Sets",
+            "Bounded exponential backoff with full jitter preventing retry storms",
+            "Concurrency-bounded PulseWorker runtime with heartbeats and graceful drain",
+            "7/7 tests passing locally and in GitHub Actions CI with Redis 7 service container"
+        ]
+    },
+    querylens: {
+        file: "querylens_specs.txt",
+        title: "QueryLens",
+        stack: "Python 3.12+ · FastAPI · psycopg · PostgreSQL 16",
+        repo: "https://github.com/prikly/querylens",
+        desc: "PostgreSQL query plan analyzer, schema/unused-index inspector, and SQL migration safety linter.",
+        bullets: [
+            "Migration linter flagging non-concurrent CREATE INDEX, DROP TABLE, and unsafe NOT NULL DDL",
+            "Recursive EXPLAIN (ANALYZE, FORMAT JSON) analyzer spotting Seq Scans and disk-spilling sorts",
+            "Live pg_catalog inspector surfacing table sizes, unused indexes, and foreign-key edges",
+            "Read-only safe EXPLAIN endpoint with SET TRANSACTION READ ONLY and statement_timeout",
+            "9/9 pytest tests passing locally and in GitHub Actions CI with Postgres 16 container"
+        ]
+    },
+    vaultgate: {
+        file: "vaultgate_specs.txt",
+        title: "VaultGate",
+        stack: "TypeScript · Redis Lua · PostgreSQL · Node HTTP",
+        repo: "https://github.com/prikly/vaultgate",
+        desc: "Multi-tenant API gateway enforcing scoped keys, distributed rate quotas, and upstream circuit breaking.",
+        bullets: [
+            "Prefix-routed API keys (vg_live_<prefix>_<secret>) verified via constant-time SHA-256",
+            "Wildcard RBAC evaluator supporting read:*, *:resource, and global * scopes",
+            "Atomic Redis Lua token-bucket rate limiter emitting X-RateLimit-* and Retry-After headers",
+            "Upstream CircuitBreaker (closed/open/half_open) + replay-safe HMAC-SHA256 webhooks",
+            "7/7 unit + live Redis/HTTP gateway tests passing in GitHub Actions CI"
+        ]
     }
-  });
+};
+
+const projectModal = document.getElementById("projectModal");
+function openProjectModal(key) {
+    const spec = PROJECT_SPECS[key];
+    if (!spec || !projectModal) return;
+    document.getElementById("projModalBar").textContent = spec.file;
+    document.getElementById("projModalTitle").textContent = spec.title;
+    document.getElementById("projModalStack").textContent = spec.stack;
+    document.getElementById("projModalDesc").textContent = spec.desc;
+    document.getElementById("projModalRepo").href = spec.repo;
+    document.getElementById("projModalList").innerHTML = spec.bullets.map(b => `<li>${b}</li>`).join("");
+    projectModal.classList.add("open");
+    projectModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
 }
 
-// Architecture modal controller
-const modal = document.getElementById("archModal");
-const modalEyebrow = document.getElementById("modalEyebrow");
-const modalTitle = document.getElementById("modalTitle");
-const modalBody = document.getElementById("modalBody");
-const modalRepoLink = document.getElementById("modalRepoLink");
-
-function openArchitectureModal(projectKey) {
-  const spec = ARCHITECTURE_SPECS[projectKey];
-  if (!spec || !modal) return;
-
-  modalEyebrow.textContent = spec.eyebrow;
-  modalTitle.textContent = spec.title;
-  modalRepoLink.href = spec.repo;
-
-  modalBody.innerHTML = `
-    <p>${spec.summary}</p>
-    <h4>Core Components</h4>
-    <ul>${spec.modules.map((m) => `<li>${m}</li>`).join("")}</ul>
-    <h4>Design Decisions</h4>
-    <ul>${spec.decisions.map((d) => `<li>${d}</li>`).join("")}</ul>
-  `;
-
-  modal.hidden = false;
+function closeProjectModal() {
+    if (!projectModal) return;
+    projectModal.classList.remove("open");
+    projectModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("no-scroll");
 }
 
-function closeArchitectureModal() {
-  if (modal) modal.hidden = true;
-}
-
-document.querySelectorAll("[data-open-modal]").forEach((btn) => {
-  btn.addEventListener("click", () => openArchitectureModal(btn.dataset.openModal));
+document.querySelectorAll("[data-project]").forEach(btn => {
+    btn.addEventListener("click", () => openProjectModal(btn.dataset.project));
 });
 
-document.getElementById("modalClose")?.addEventListener("click", closeArchitectureModal);
-document.getElementById("modalCloseSecondary")?.addEventListener("click", closeArchitectureModal);
-modal?.addEventListener("click", (e) => {
-  if (e.target === modal) closeArchitectureModal();
-});
+if (projectModal) {
+    projectModal.addEventListener("click", e => {
+        if (e.target === projectModal || e.target.closest("[data-close-proj]")) closeProjectModal();
+    });
+}
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && modal && !modal.hidden) {
-    closeArchitectureModal();
-  }
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+        closeResume();
+        closeProjectModal();
+    }
 });
