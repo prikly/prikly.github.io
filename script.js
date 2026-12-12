@@ -214,11 +214,11 @@ if (resetStickersBtn) {
     });
 }
 
-// Cycle active project in now_building.exe window
 const BUILDING_FEED = [
     ["PulseQueue", "Redis Streams + TS"],
     ["QueryLens", "Postgres + FastAPI"],
-    ["VaultGate", "Redis Lua + RBAC"]
+    ["VaultGate", "Redis Lua + RBAC"],
+    ["ASL Translator", "OpenCV + scikit-learn"]
 ];
 let feedIdx = 0;
 const buildingTarget = document.getElementById("buildingTarget");
@@ -236,22 +236,28 @@ if (buildingTarget && buildingSub) {
    3. TECH STACK TILES + CATEGORY FILTERS
    ========================================================= */
 const STACK = [
+    ["Python", "python/python-original", "aiml"],
+    ["OpenCV", "opencv/opencv-original", "aiml"],
+    ["scikit-learn", "scikitlearn/scikitlearn-original", "aiml"],
+    ["Pandas", "pandas/pandas-original", "aiml"],
+    ["NumPy", "numpy/numpy-original", "aiml"],
+    ["Jupyter", "jupyter/jupyter-original", "aiml"],
     ["TypeScript", "typescript/typescript-original", "backend"],
-    ["Python", "python/python-original", "backend"],
-    ["Java", "java/java-original", "backend"],
-    ["Node.js", "nodejs/nodejs-original", "backend"],
     ["FastAPI", "fastapi/fastapi-original", "backend"],
     ["PostgreSQL", "postgresql/postgresql-original", "backend"],
     ["Redis", "redis/redis-original", "backend"],
-    ["JavaScript", "javascript/javascript-original", "frontend"],
-    ["React", "react/react-original", "frontend"],
+    ["Node.js", "nodejs/nodejs-original", "backend"],
+    ["Java", "java/java-original", "backend"],
     ["Next.js", "nextjs/nextjs-original", "frontend"],
-    ["HTML", "html5/html5-original", "frontend"],
-    ["CSS", "css3/css3-original", "frontend"],
+    ["React", "react/react-original", "frontend"],
+    ["JavaScript", "javascript/javascript-original", "frontend"],
+    ["HTML5", "html5/html5-original", "frontend"],
+    ["CSS3", "css3/css3-original", "frontend"],
+    ["Figma", "figma/figma-original", "frontend"],
+    ["Google Cloud", "googlecloud/googlecloud-original", "tools"],
     ["Git", "git/git-original", "tools"],
     ["GitHub", "github/github-original", "tools"],
-    ["VS Code", "vscode/vscode-original", "tools"],
-    ["Figma", "figma/figma-original", "tools"]
+    ["VS Code", "vscode/vscode-original", "tools"]
 ];
 
 const stackGrid = document.getElementById("stackGrid");
@@ -358,11 +364,26 @@ if (resumeBtn && resumeModal) {
 }
 
 const PROJECT_SPECS = {
+    gdg: {
+        file: "gdg_campus_lead.txt",
+        title: "GDG On Campus Coordinator",
+        stack: "Amity University Bengaluru · Oct 2026 – Present",
+        repo: "https://www.linkedin.com/in/abhilasha-singh-40401524b/",
+        repoLabel: "LinkedIn ↗",
+        desc: "Leading developer community initiatives, AI agent hackathons, and cloud credential programs for 300+ students.",
+        bullets: [
+            "Co-led 'The Awakening: AI Agents, Build by You' — a 2-day hands-on event for 300+ students with Fetch.ai Innovation Lab and ASI:ONE",
+            "Guided student teams from concept to working AI agents deployed on Fetch.ai's Agentverse",
+            "Directed end-to-end technical ops: speakers, sponsors, volunteers, high-density WiFi for 300+ builders, and same-day judging",
+            "Spearheaded campus outreach for Google Cloud Learn with Communities (Google Cloud Skills Boost credentials)"
+        ]
+    },
     pulsequeue: {
         file: "pulsequeue_specs.txt",
         title: "PulseQueue",
         stack: "TypeScript · Redis Streams + ZSET · PostgreSQL · Node.js",
         repo: "https://github.com/prikly/pulsequeue",
+        repoLabel: "Open Repo ↗",
         desc: "Distributed background job queue built for reliable execution, retry isolation, and dead-letter recovery.",
         bullets: [
             "RedisQueueBroker using Redis Streams consumer groups (XGROUP/XREADGROUP/XACK)",
@@ -377,6 +398,7 @@ const PROJECT_SPECS = {
         title: "QueryLens",
         stack: "Python 3.12+ · FastAPI · psycopg · PostgreSQL 16",
         repo: "https://github.com/prikly/querylens",
+        repoLabel: "Open Repo ↗",
         desc: "PostgreSQL query plan analyzer, schema/unused-index inspector, and SQL migration safety linter.",
         bullets: [
             "Migration linter flagging non-concurrent CREATE INDEX, DROP TABLE, and unsafe NOT NULL DDL",
@@ -391,6 +413,7 @@ const PROJECT_SPECS = {
         title: "VaultGate",
         stack: "TypeScript · Redis Lua · PostgreSQL · Node HTTP",
         repo: "https://github.com/prikly/vaultgate",
+        repoLabel: "Open Repo ↗",
         desc: "Multi-tenant API gateway enforcing scoped keys, distributed rate quotas, and upstream circuit breaking.",
         bullets: [
             "Prefix-routed API keys (vg_live_<prefix>_<secret>) verified via constant-time SHA-256",
@@ -398,6 +421,34 @@ const PROJECT_SPECS = {
             "Atomic Redis Lua token-bucket rate limiter emitting X-RateLimit-* and Retry-After headers",
             "Upstream CircuitBreaker (closed/open/half_open) + replay-safe HMAC-SHA256 webhooks",
             "7/7 unit + live Redis/HTTP gateway tests passing in GitHub Actions CI"
+        ]
+    },
+    asl_exam: {
+        file: "ai_and_exam_projects.txt",
+        title: "ASL Translator & Amity Exam Platform",
+        stack: "Python · OpenCV · scikit-learn · Next.js · React · TypeScript · Figma",
+        repo: "https://github.com/prikly",
+        repoLabel: "GitHub ↗",
+        desc: "End-to-end computer vision ML project and collaborative full-stack university assessment platform.",
+        bullets: [
+            "Real-Time ASL-to-English Translator: built gesture dataset capture, OpenCV preprocessing, feature extraction, and live webcam inference",
+            "Trained & evaluated supervised learning models for low-latency visual prediction feedback",
+            "Amity University Exam Platform: co-developed exam management & assessment portal in Next.js, React, and TypeScript",
+            "Designed distraction-free exam navigation flows and responsive UI/UX components"
+        ]
+    },
+    umaga: {
+        file: "umaga_internship.txt",
+        title: "Web Development Intern — Umaga Edutech",
+        stack: "React.js · JavaScript (ES6+) · Figma · Responsive Web Design",
+        repo: "https://www.linkedin.com/in/abhilasha-singh-40401524b/",
+        repoLabel: "LinkedIn ↗",
+        desc: "On-site web engineering internship in Lucknow (Sep 2024 – Dec 2024) shipping production client software.",
+        bullets: [
+            "Engineered and shipped 5+ client-facing production websites using React.js and JavaScript",
+            "Translated product requirements into intuitive user journeys using Figma and user flow mapping",
+            "Improved frontend performance, responsiveness, and overall client online visibility",
+            "Collaborated across component architecture, debugging, code reviews, and deployment"
         ]
     }
 };
@@ -410,7 +461,9 @@ function openProjectModal(key) {
     document.getElementById("projModalTitle").textContent = spec.title;
     document.getElementById("projModalStack").textContent = spec.stack;
     document.getElementById("projModalDesc").textContent = spec.desc;
-    document.getElementById("projModalRepo").href = spec.repo;
+    const repoLink = document.getElementById("projModalRepo");
+    repoLink.href = spec.repo;
+    repoLink.textContent = spec.repoLabel || "Open Repo ↗";
     document.getElementById("projModalList").innerHTML = spec.bullets.map(b => `<li>${b}</li>`).join("");
     projectModal.classList.add("open");
     projectModal.setAttribute("aria-hidden", "false");
