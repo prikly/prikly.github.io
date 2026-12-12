@@ -265,6 +265,10 @@ code {
     font-size: 0.85rem;
 }
 
+.reset-stickers[hidden] {
+    display: none;
+}
+
 .sticker-pop {
     position: absolute;
     z-index: 40;
@@ -785,7 +789,7 @@ a.value:hover {
     .s-heart { left: 8%; top: 8%; }
     .s-sparkle1 { left: auto; right: 10%; top: 10%; }
     .s-sparkle2 { right: auto; left: 12%; top: auto; bottom: 8%; }
-    .s-coin { right: 12%; top: auto; bottom: 10%; }
+    .s-coin { right: 8%; top: auto; bottom: 17%; }
 }
 
 @media (max-width: 800px) {
