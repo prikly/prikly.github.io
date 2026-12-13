@@ -367,7 +367,7 @@ const PROJECT_SPECS = {
     gdg: {
         file: "gdg_campus_lead.txt",
         title: "GDG On Campus Coordinator",
-        stack: "Amity University Bengaluru · Oct 2026 – Present",
+        stack: "Bengaluru, India · Oct 2026 – Present",
         repo: "https://www.linkedin.com/in/abhilasha-singh-40401524b/",
         repoLabel: "LinkedIn ↗",
         desc: "Leading developer community initiatives, AI agent hackathons, and cloud credential programs for 300+ students.",
@@ -390,7 +390,8 @@ const PROJECT_SPECS = {
             "Atomic Lua script promoting due delayed/retry jobs from Redis Sorted Sets",
             "Bounded exponential backoff with full jitter preventing retry storms",
             "Concurrency-bounded PulseWorker runtime with heartbeats and graceful drain",
-            "7/7 tests passing locally and in GitHub Actions CI with Redis 7 service container"
+            "HTTP Control Plane (/jobs, /queues/:queue/stats, /dlq/:id/replay, /workers) + live SSE lifecycle stream",
+            "8/8 tests passing locally and in GitHub Actions CI with Redis 7 service container"
         ]
     },
     querylens: {
@@ -405,7 +406,8 @@ const PROJECT_SPECS = {
             "Recursive EXPLAIN (ANALYZE, FORMAT JSON) analyzer spotting Seq Scans and disk-spilling sorts",
             "Live pg_catalog inspector surfacing table sizes, unused indexes, and foreign-key edges",
             "Read-only safe EXPLAIN endpoint with SET TRANSACTION READ ONLY and statement_timeout",
-            "9/9 pytest tests passing locally and in GitHub Actions CI with Postgres 16 container"
+            "Heuristic index advisor + Markdown PR reporter + `querylens check` CLI & POST /api/v1/advise",
+            "12/12 pytest tests passing locally and in GitHub Actions CI with Postgres 16 container"
         ]
     },
     vaultgate: {
@@ -420,12 +422,13 @@ const PROJECT_SPECS = {
             "Wildcard RBAC evaluator supporting read:*, *:resource, and global * scopes",
             "Atomic Redis Lua token-bucket rate limiter emitting X-RateLimit-* and Retry-After headers",
             "Upstream CircuitBreaker (closed/open/half_open) + replay-safe HMAC-SHA256 webhooks",
-            "7/7 unit + live Redis/HTTP gateway tests passing in GitHub Actions CI"
+            "PostgreSQL tenant/key rotation API + SHA-256 hash-chained audit trail with tamper verification & /metrics",
+            "8/8 unit + live Redis/Postgres integration tests passing in GitHub Actions CI"
         ]
     },
     asl_exam: {
         file: "ai_and_exam_projects.txt",
-        title: "ASL Translator & Amity Exam Platform",
+        title: "ASL Translator & University Exam Portal",
         stack: "Python · OpenCV · scikit-learn · Next.js · React · TypeScript · Figma",
         repo: "https://github.com/prikly",
         repoLabel: "GitHub ↗",
@@ -433,7 +436,7 @@ const PROJECT_SPECS = {
         bullets: [
             "Real-Time ASL-to-English Translator: built gesture dataset capture, OpenCV preprocessing, feature extraction, and live webcam inference",
             "Trained & evaluated supervised learning models for low-latency visual prediction feedback",
-            "Amity University Exam Platform: co-developed exam management & assessment portal in Next.js, React, and TypeScript",
+            "University Exam Platform: co-developed exam management & assessment portal in Next.js, React, and TypeScript",
             "Designed distraction-free exam navigation flows and responsive UI/UX components"
         ]
     },
