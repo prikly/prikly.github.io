@@ -391,7 +391,8 @@ const PROJECT_SPECS = {
             "Bounded exponential backoff with full jitter preventing retry storms",
             "Concurrency-bounded PulseWorker runtime with heartbeats and graceful drain",
             "HTTP Control Plane (/jobs, /queues/:queue/stats, /dlq/:id/replay, /workers) + live SSE lifecycle stream",
-            "8/8 tests passing locally and in GitHub Actions CI with Redis 7 service container"
+            "React + TypeScript observability console (apps/web) with queue KPIs, live SSE feed & DLQ replay",
+            "8/8 tests + Vite build passing locally and in GitHub Actions CI with Redis 7 service container"
         ]
     },
     querylens: {
@@ -407,7 +408,8 @@ const PROJECT_SPECS = {
             "Live pg_catalog inspector surfacing table sizes, unused indexes, and foreign-key edges",
             "Read-only safe EXPLAIN endpoint with SET TRANSACTION READ ONLY and statement_timeout",
             "Heuristic index advisor + Markdown PR reporter + `querylens check` CLI & POST /api/v1/advise",
-            "12/12 pytest tests passing locally and in GitHub Actions CI with Postgres 16 container"
+            "React + TypeScript QueryLens Studio (frontend/) for SQL linting, plan trees & schema inspection",
+            "12/12 pytest tests + Vite build passing locally and in GitHub Actions CI with Postgres 16 container"
         ]
     },
     vaultgate: {
@@ -423,7 +425,8 @@ const PROJECT_SPECS = {
             "Atomic Redis Lua token-bucket rate limiter emitting X-RateLimit-* and Retry-After headers",
             "Upstream CircuitBreaker (closed/open/half_open) + replay-safe HMAC-SHA256 webhooks",
             "PostgreSQL tenant/key rotation API + SHA-256 hash-chained audit trail with tamper verification & /metrics",
-            "8/8 unit + live Redis/Postgres integration tests passing in GitHub Actions CI"
+            "React + TypeScript Security Console (web/) for tenant/key management, metrics & audit chain verification",
+            "8/8 unit + live Redis/Postgres tests + Vite build passing in GitHub Actions CI"
         ]
     },
     asl_exam: {
