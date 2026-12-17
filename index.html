@@ -132,7 +132,7 @@
         <article class="t-item">
           <div class="t-left">
             <div>
-              <span class="status-tag tag-green">SYSTEMS · M4 · CI ✓</span>
+              <span class="status-tag tag-green">SYSTEMS · v1.0 · CI ✓</span>
               <h3>PulseQueue</h3>
               <p class="t-sub">TypeScript · Redis · PostgreSQL · React</p>
             </div>
@@ -140,8 +140,8 @@
           </div>
           <div class="t-right">
             <p>
-              Distributed background job queue &amp; retry orchestrator using Redis Streams, Lua delayed promotion,
-              bounded full-jitter backoff, HTTP Control Plane + SSE, and a React observability console with one-click DLQ replay.
+              Distributed job queue, 5-field idempotent CronScheduler &amp; observability console using Redis Streams,
+              Lua delayed promotion, full-jitter backoff, SSE live stream, and Docker Compose (~23k enqueue/s, 12k drain/s).
             </p>
             <div class="t-actions">
               <a href="https://github.com/prikly/pulsequeue" target="_blank" rel="noopener">View on GitHub →</a>
@@ -154,7 +154,7 @@
         <article class="t-item">
           <div class="t-left">
             <div>
-              <span class="status-tag tag-blue">DATABASE TOOLING · M4 · CI ✓</span>
+              <span class="status-tag tag-blue">DATABASE TOOLING · v1.0 · CI ✓</span>
               <h3>QueryLens</h3>
               <p class="t-sub">Python · FastAPI · PostgreSQL · React</p>
             </div>
@@ -163,7 +163,7 @@
           <div class="t-right">
             <p>
               PostgreSQL <code>EXPLAIN</code> plan analyzer, <code>pg_catalog</code> schema inspector, concurrent index advisor,
-              SQL migration lock linter, <code>querylens</code> CLI, and a React Studio UI for plan trees &amp; lint playgrounds.
+              migration lock linter, <code>querylens</code> CLI, React Studio UI, seeded demo workload, and Docker Compose.
             </p>
             <div class="t-actions">
               <a href="https://github.com/prikly/querylens" target="_blank" rel="noopener">View on GitHub →</a>
@@ -176,7 +176,7 @@
         <article class="t-item">
           <div class="t-left">
             <div>
-              <span class="status-tag tag-yellow">API SECURITY · M4 · CI ✓</span>
+              <span class="status-tag tag-yellow">API SECURITY · v1.0 · CI ✓</span>
               <h3>VaultGate</h3>
               <p class="t-sub">TypeScript · Redis Lua · PostgreSQL · React</p>
             </div>
@@ -185,7 +185,7 @@
           <div class="t-right">
             <p>
               Multi-tenant API gateway &amp; audit service with Postgres tenant/key rotation, SHA-256 hash-chained audit verification,
-              wildcard RBAC, Redis Lua rate limiting, circuit breakers, and a React Security Console.
+              wildcard RBAC, Redis Lua rate limiting, circuit breakers, OpenAPI spec, React Security Console, and Docker Compose.
             </p>
             <div class="t-actions">
               <a href="https://github.com/prikly/vaultgate" target="_blank" rel="noopener">View on GitHub →</a>
@@ -339,6 +339,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
