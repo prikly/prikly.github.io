@@ -392,8 +392,8 @@ const PROJECT_SPECS = {
             "Concurrency-bounded PulseWorker runtime with heartbeats and graceful drain",
             "HTTP Control Plane (/jobs, /queues/:queue/stats, /dlq/:id/replay, /workers) + live SSE lifecycle stream",
             "React + TypeScript observability console (apps/web) with queue KPIs, live SSE feed & DLQ replay",
-            "5-field UTC CronScheduler with Redis SET NX EX idempotency, Docker Compose, and ~23k/s enqueue benchmark",
-            "10/10 tests + Vite build passing locally and in GitHub Actions CI with Redis 7 service container"
+            "5-field UTC CronScheduler with Redis SET NX EX idempotency, Postgres attempt ledger, Prometheus /metrics & ~23k/s bench",
+            "11/11 tests + Vite build passing locally and in GitHub Actions CI with Redis 7 & Postgres 16 containers"
         ]
     },
     querylens: {
@@ -410,8 +410,8 @@ const PROJECT_SPECS = {
             "Read-only safe EXPLAIN endpoint with SET TRANSACTION READ ONLY and statement_timeout",
             "Heuristic index advisor + Markdown PR reporter + `querylens check` CLI & POST /api/v1/advise",
             "React + TypeScript QueryLens Studio (frontend/) served by FastAPI for linting, plan trees & schema inspection",
-            "Seeded 2,500-row e-commerce Postgres demo workload + multi-stage Dockerfile & Docker Compose",
-            "13/13 pytest tests + Vite build passing locally and in GitHub Actions CI with Postgres 16 container"
+            "Seeded 2,500-row Postgres demo, query plan cost regression diff (`querylens diff`), & Docker Compose",
+            "15/15 pytest tests + Vite build passing locally and in GitHub Actions CI with Postgres 16 container"
         ]
     },
     vaultgate: {
@@ -428,8 +428,8 @@ const PROJECT_SPECS = {
             "Upstream CircuitBreaker (closed/open/half_open) + replay-safe HMAC-SHA256 webhooks",
             "PostgreSQL tenant/key rotation API + SHA-256 hash-chained audit trail with tamper verification & /metrics",
             "React + TypeScript Security Console (web/) for tenant/key management, metrics & audit chain verification",
-            "Concurrent burst load test (1,423 req/s enforcing 25 & 10 tenant caps), OpenAPI 3.0 spec & Docker Compose",
-            "8/8 unit + live Redis/Postgres tests + Vite build passing in GitHub Actions CI"
+            "Redis Lua token-bucket & sliding-window limiters, per-route quota overrides, OpenAPI spec & Prometheus /metrics",
+            "9/9 unit + live Redis/Postgres tests + Vite build passing in GitHub Actions CI"
         ]
     },
     asl_exam: {
